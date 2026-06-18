@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Message</title>
+</head>
+<body>
+  <h1>New Message</h1>
+  
+  <!-- Forms must declare standard POST method and point directly to target processing route -->
+  <form method="POST" action="/new">
+    <label for="author">Author's Name:</label>
+    <!-- The name attribute dictates the key name parsed into backend req.body -->
+    <input type="text" id="author" name="messageUser" required>
+    
+    <br><br>
+    
+    <label for="message">Message Text:</label>
+    <!-- Textarea input using matching conceptual naming convention rules -->
+    <textarea id="message" name="messageText" required></textarea>
+    
+    <br><br>
+    
+    <button type="submit">Submit</button>
+  </form>
+
+  <br>
+  <a href="/">Back to Home</a>
+</body>
+</html>
