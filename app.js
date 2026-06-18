@@ -58,4 +58,12 @@ app.get('/message/:id', (req, res) => {
   // Bind extracted contextual reference values natively into targeted view template
   res.render('messageDetail', { message });
 });
+ 
+
+// Configure default network application runtime listening port variable
+const PORT = 3000;
+// Bind server application execution workflow processes actively to operational state
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
 
