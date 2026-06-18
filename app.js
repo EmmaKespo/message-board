@@ -18,3 +18,27 @@ app.get('/', (req, res) => {
   // Render index.ejs layout while securely passing state variables into locals
   res.render('index', { title: 'Mini Messageboard', messages: messages });
 });
+
+
+
+// Display form layout when users visit the message creation endpoint
+app.get('/new', (req, res) => {
+  res.render('form');
+});
+
+// Intercept incoming submitted payload data from the message board form
+app.post('/new', (req, res) => {
+  // Destructure specific field parameters mapped directly from input elements
+  const { messageText, messageUser } = req.body;
+  
+  // Create object data structure instance and push directly into current array storage
+  messages.push({ 
+    text: messageText, 
+    user: messageUser, 
+    added: new Date() 
+  });
+  
+  // Force client browser redirect to route to avoid re-submission bugs on manual page reload
+  res.redirect('/');
+});
+
