@@ -12,3 +12,9 @@ const messages = [
   { text: "Hi there!", user: "Amando", added: new Date() },
   { text: "Hello World!", user: "Charles", added: new Date() }
 ];
+
+// Handle standard root directory request access
+app.get('/', (req, res) => {
+  // Render index.ejs layout while securely passing state variables into locals
+  res.render('index', { title: 'Mini Messageboard', messages: messages });
+});
