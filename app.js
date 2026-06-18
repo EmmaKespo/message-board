@@ -42,3 +42,20 @@ app.post('/new', (req, res) => {
   res.redirect('/');
 });
 
+
+// Route configuration utilizing variable parameters to handle isolated entries dynamically
+app.get('/message/:id', (req, res) => {
+  // Parse incoming string tracking identification into standard baseline integers
+  const messageId = parseInt(req.params.id, 10);
+  // Retrieve array target position data directly matching index identifier matching parameters
+  const message = messages[messageId];
+  
+  // Fallback protection handler returning error standard if index parameter target range fails
+  if (!message) {
+    return res.status(404).send("Message not found");
+  }
+
+  // Bind extracted contextual reference values natively into targeted view template
+  res.render('messageDetail', { message });
+});
+
