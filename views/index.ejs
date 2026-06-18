@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <!-- Dynamically injects the page title passed from the express route -->
+  <h1><%= title %></h1>
+  
+  <!-- Direct navigation link pointing to our message form route -->
+  <a href="/new">Create a New Message</a>
+
+  <ul>
+    <!-- Loop  through the  messages array using EJS syntax -->
+    <% messages.forEach((msg, index) => { %>
+      <li>
+        <!-- Output the author name and message text safely -->
+        <strong><%= msg.user %></strong>: <%= msg.text %> 
+        <br>
+        <!-- Format date string cleanly into standard readable locale format -->
+        <small>Added: <%= msg.added.toLocaleString() %></small>
+        <br>
+        <!-- Dynamic link feeding the array index number directly into the route parameter -->
+        <a href="/message/<%= index %>">Open Message</a>
+      </li>
+      <hr>
+    <% }) %>
+  </ul>
+</body>
+</html>
